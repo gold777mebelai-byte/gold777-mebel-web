@@ -61,36 +61,48 @@
   <script>
     // Auto-update: every deploy writes a new build id into this page and into
     // build_id.txt. If the browser shows an old copy (from its cache or the
-    // service worker), the ids differ: clear the caches and reload once.
+    // service worker), the ids differ: clear the caches and reload. Checked on
+    // every open and whenever the app comes back to the screen.
     (function () {
-      var BUILD = '20261129183655';
-      if (BUILD.indexOf('__') === 0) return; // local run, not a deploy
-      fetch('build_id.txt?t=' + Date.now(), { cache: 'no-store' })
-        .then(function (r) { return r.ok ? r.text() : ''; })
-        .then(function (latest) {
-          latest = (latest || '').trim();
-          if (!latest || latest === BUILD) return;
-          var key = 'gold777_reloaded_for';
-          if (sessionStorage.getItem(key) === latest) return; // reload only once per new build
-          sessionStorage.setItem(key, latest);
-          var jobs = [];
-          if (navigator.serviceWorker) {
-            jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) {
-              return Promise.all(rs.map(function (x) { return x.unregister(); }));
-            }));
-          }
-          if (window.caches) {
-            jobs.push(caches.keys().then(function (ks) {
-              return Promise.all(ks.map(function (k) { return caches.delete(k); }));
-            }));
-          }
-          Promise.all(jobs).catch(function () {}).then(function () {
-            var u = new URL(location.href);
-            u.searchParams.set('v', latest);
-            location.replace(u.toString());
-          });
-        })
-        .catch(function () {});
+      var BUILD = '20261129183825';
+      function clearAndReload(version) {
+        var jobs = [];
+        if (navigator.serviceWorker) {
+          jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) {
+            return Promise.all(rs.map(function (x) { return x.unregister(); }));
+          }));
+        }
+        if (window.caches) {
+          jobs.push(caches.keys().then(function (ks) {
+            return Promise.all(ks.map(function (k) { return caches.delete(k); }));
+          }));
+        }
+        return Promise.all(jobs).catch(function () {}).then(function () {
+          var u = new URL(location.href);
+          u.searchParams.set('v', version || String(Date.now()));
+          location.replace(u.toString());
+        });
+      }
+      function check() {
+        if (BUILD.indexOf('__') === 0) return; // local run, not a deploy
+        fetch('build_id.txt?t=' + Date.now(), { cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.text() : ''; })
+          .then(function (latest) {
+            latest = (latest || '').trim();
+            if (!latest || latest === BUILD) return;
+            var key = 'gold777_reloaded_for';
+            if (sessionStorage.getItem(key) === latest) return; // only once per new build
+            sessionStorage.setItem(key, latest);
+            clearAndReload(latest);
+          })
+          .catch(function () {});
+      }
+      check();
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible') check();
+      });
+      // The refresh button in the app: always fetch the newest version.
+      window.gold777Refresh = function () { clearAndReload(); };
     })();
   </script>
   <script>
