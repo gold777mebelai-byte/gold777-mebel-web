@@ -59,6 +59,41 @@
   <title>GOLD 777 MEBEL — mebel do'konlari, ustalar va buyurtma mebel</title>
   <link rel="manifest" href="manifest.json">
   <script>
+    // Auto-update: every deploy writes a new build id into this page and into
+    // build_id.txt. If the browser shows an old copy (from its cache or the
+    // service worker), the ids differ: clear the caches and reload once.
+    (function () {
+      var BUILD = '20261129183655';
+      if (BUILD.indexOf('__') === 0) return; // local run, not a deploy
+      fetch('build_id.txt?t=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.text() : ''; })
+        .then(function (latest) {
+          latest = (latest || '').trim();
+          if (!latest || latest === BUILD) return;
+          var key = 'gold777_reloaded_for';
+          if (sessionStorage.getItem(key) === latest) return; // reload only once per new build
+          sessionStorage.setItem(key, latest);
+          var jobs = [];
+          if (navigator.serviceWorker) {
+            jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) {
+              return Promise.all(rs.map(function (x) { return x.unregister(); }));
+            }));
+          }
+          if (window.caches) {
+            jobs.push(caches.keys().then(function (ks) {
+              return Promise.all(ks.map(function (k) { return caches.delete(k); }));
+            }));
+          }
+          Promise.all(jobs).catch(function () {}).then(function () {
+            var u = new URL(location.href);
+            u.searchParams.set('v', latest);
+            location.replace(u.toString());
+          });
+        })
+        .catch(function () {});
+    })();
+  </script>
+  <script>
     // Keep the browser's "install app" prompt so the in-app Android button can show it.
     window.gold777Prompt = null;
     window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.gold777Prompt = e; });
