@@ -64,7 +64,7 @@
     // service worker), the ids differ: clear the caches and reload. Checked on
     // every open and whenever the app comes back to the screen.
     (function () {
-      var BUILD = '20261129183825';
+      var BUILD = '20261129184142';
       function clearAndReload(version) {
         var jobs = [];
         if (navigator.serviceWorker) {
@@ -97,6 +97,16 @@
           })
           .catch(function () {});
       }
+      // The old offline cache (service worker) kept serving stale files: remove
+      // it once, then the build id in every file name keeps things fresh.
+      if (BUILD.indexOf('__') !== 0 && navigator.serviceWorker) {
+        navigator.serviceWorker.getRegistrations().then(function (rs) {
+          if (!rs.length) return;
+          if (sessionStorage.getItem('gold777_sw_cleared')) return;
+          sessionStorage.setItem('gold777_sw_cleared', '1');
+          clearAndReload(BUILD);
+        });
+      }
       check();
       document.addEventListener('visibilitychange', function () {
         if (document.visibilityState === 'visible') check();
@@ -124,13 +134,13 @@
 </head>
 <body>
   <!--
-    You can customize the "flutter_bootstrap.js" script.
+    You can customize the "flutter_bootstrap.js?b=20261129184142" script.
     This is useful to provide a custom configuration to the Flutter loader
     or to give the user feedback during the initialization process.
 
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
-  <script src="flutter_bootstrap.js" async></script>
+  <script src="flutter_bootstrap.js?b=20261129184142" async></script>
 </body>
 </html>
