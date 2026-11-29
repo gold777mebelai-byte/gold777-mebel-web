@@ -1,11 +1,11 @@
-﻿{
+{
     "name": "GOLD777 MEBEL",
     "short_name": "GOLD777",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#FFFFFF",
     "theme_color": "#0E4D34",
-    "description": "A new Flutter project.",
+    "description": "GOLD 777 MEBEL — mebel do'konlari, ustalar va buyurtma mebel",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
