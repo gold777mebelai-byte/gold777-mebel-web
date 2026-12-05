@@ -122342,12 +122342,12 @@ o.push(new A.xf(B.ws,"Telegram",new A.aD9(s),r))
 o.push(new A.xf(B.iG,A.f("Xaritada ochish"),new A.aDa(s),r))
 p.push(A.j4(B.bx,o,B.cl,10,10))
 o=A.b9(16)
-B.b.K(p,A.b([B.b_,A.mg(o,A.b2(new A.Ml("https://maps.google.com/maps?q="+A.iv(2,"Denov, Surxondaryo",B.am,!1)+"&z=14&output=embed",0,r),200,1/0),B.aA)],q))
+B.b.K(p,A.b([B.b_,A.mg(o,A.b2(new A.Ml("https://maps.google.com/maps?q="+A.iv(2,"38.266843,67.895584",B.am,!1)+"&z=16&output=embed",0,r),200,1/0),B.aA)],q))
 p.push(B.b0)
 p.push(A.h("\xa9 "+A.bm(new A.bB(Date.now(),0,!1))+" GOLD 777 MEBEL",r,r,r,r,A.aZ(r,r,B.i.dY(0.55),r,r,r,r,r,r,r,r,12,r,r,r,r,r,!0,r,r,r,r,r,r,r,r),r,r,r))
 return A.aS(r,A.az(p,B.F,B.h,B.j,0,B.p),B.n,r,r,B.Lm,r,r,r,B.RV,r,r,1/0)}}
 A.aD5.prototype={
-$0(){var s=u.Y+A.iv(2,"Denov, Surxondaryo",B.am,!1)
+$0(){var s=u.Y+A.iv(2,"38.266843,67.895584",B.am,!1)
 return A.hd(A.ds(s,0,null),B.cX)},
 $S:0}
 A.aD6.prototype={
@@ -122364,7 +122364,7 @@ A.aD9.prototype={
 $0(){return A.hd(A.ds("https://t.me/"+B.d.ja("GOLD_777MEBEL","@",""),0,null),B.cX)},
 $S:0}
 A.aDa.prototype={
-$0(){var s=u.Y+A.iv(2,"Denov, Surxondaryo",B.am,!1)
+$0(){var s=u.Y+A.iv(2,"38.266843,67.895584",B.am,!1)
 return A.hd(A.ds(s,0,null),B.cX)},
 $S:0}
 A.E0.prototype={
