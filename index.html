@@ -66,7 +66,7 @@
     // service worker), the ids differ: clear the caches and reload. Checked on
     // every open and whenever the app comes back to the screen.
     (function () {
-      var BUILD = '20261213151550';
+      var BUILD = '20261213160058';
       function clearAndReload(version) {
         var jobs = [];
         if (navigator.serviceWorker) {
@@ -126,6 +126,19 @@
     window.gold777IsInstalled = function () {
       return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
     };
+    window.gold777IsAndroid = function () { return /Android/i.test(navigator.userAgent); };
+    // Telegram, Instagram, Facebook and other in-app browsers cannot install a site.
+    window.gold777InAppBrowser = function () {
+      return /; wv\)|Telegram|Instagram|FBAN|FBAV|FB_IAB|Line\/|OKApp|VKClient/i.test(navigator.userAgent);
+    };
+    // Reopens this page in Google Chrome (Android), which can install it.
+    window.gold777OpenInChrome = function () {
+      var u = new URL(location.href);
+      u.searchParams.set('install', '1');
+      location.href = 'intent://' + u.host + u.pathname + u.search +
+        '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' +
+        encodeURIComponent(u.href) + ';end';
+    };
     window.gold777Install = function () {
       var p = window.gold777Prompt;
       if (!p) return Promise.resolve('unavailable');
@@ -136,13 +149,13 @@
 </head>
 <body>
   <!--
-    You can customize the "flutter_bootstrap.js?b=20261213151550" script.
+    You can customize the "flutter_bootstrap.js?b=20261213160058" script.
     This is useful to provide a custom configuration to the Flutter loader
     or to give the user feedback during the initialization process.
 
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
-  <script src="flutter_bootstrap.js?b=20261213151550" async></script>
+  <script src="flutter_bootstrap.js?b=20261213160058" async></script>
 </body>
 </html>
